@@ -424,7 +424,7 @@ function TeamPage() {
                         children: "⚽ NFT Football"
                     }, void 0, false, {
                         fileName: "[project]/app/team/page.js",
-                        lineNumber: 368,
+                        lineNumber: 367,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -435,7 +435,7 @@ function TeamPage() {
                                 children: "Home"
                             }, void 0, false, {
                                 fileName: "[project]/app/team/page.js",
-                                lineNumber: 371,
+                                lineNumber: 370,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -443,7 +443,7 @@ function TeamPage() {
                                 children: "Team"
                             }, void 0, false, {
                                 fileName: "[project]/app/team/page.js",
-                                lineNumber: 372,
+                                lineNumber: 371,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -451,13 +451,13 @@ function TeamPage() {
                                 children: "Marketplace"
                             }, void 0, false, {
                                 fileName: "[project]/app/team/page.js",
-                                lineNumber: 373,
+                                lineNumber: 372,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/team/page.js",
-                        lineNumber: 370,
+                        lineNumber: 369,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -468,7 +468,7 @@ function TeamPage() {
                             " 💰",
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                 fileName: "[project]/app/team/page.js",
-                                lineNumber: 378,
+                                lineNumber: 377,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -481,13 +481,13 @@ function TeamPage() {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/team/page.js",
-                                lineNumber: 379,
+                                lineNumber: 378,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/team/page.js",
-                        lineNumber: 376,
+                        lineNumber: 375,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -505,7 +505,7 @@ function TeamPage() {
                                 children: "Saving..."
                             }, void 0, false, {
                                 fileName: "[project]/app/team/page.js",
-                                lineNumber: 386,
+                                lineNumber: 385,
                                 columnNumber: 13
                             }, this),
                             walletAddress ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -515,7 +515,7 @@ function TeamPage() {
                                         children: shortenAddress(walletAddress)
                                     }, void 0, false, {
                                         fileName: "[project]/app/team/page.js",
-                                        lineNumber: 391,
+                                        lineNumber: 390,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -524,7 +524,7 @@ function TeamPage() {
                                         children: "Logout"
                                     }, void 0, false, {
                                         fileName: "[project]/app/team/page.js",
-                                        lineNumber: 394,
+                                        lineNumber: 393,
                                         columnNumber: 15
                                     }, this)
                                 ]
@@ -534,19 +534,19 @@ function TeamPage() {
                                 children: "Connect Wallet"
                             }, void 0, false, {
                                 fileName: "[project]/app/team/page.js",
-                                lineNumber: 399,
+                                lineNumber: 398,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/team/page.js",
-                        lineNumber: 384,
+                        lineNumber: 383,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/team/page.js",
-                lineNumber: 367,
+                lineNumber: 366,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -557,14 +557,14 @@ function TeamPage() {
                             children: "Your Player Cards"
                         }, void 0, false, {
                             fileName: "[project]/app/team/page.js",
-                            lineNumber: 409,
+                            lineNumber: 408,
                             columnNumber: 11
                         }, this),
                         loading && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                             children: "Loading..."
                         }, void 0, false, {
                             fileName: "[project]/app/team/page.js",
-                            lineNumber: 410,
+                            lineNumber: 409,
                             columnNumber: 23
                         }, this),
                         playerCards.length === 0 && !loading && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -574,7 +574,7 @@ function TeamPage() {
                             children: "ยังไม่มีการ์ด ลองไปเปิด Pack ที่หน้า Home"
                         }, void 0, false, {
                             fileName: "[project]/app/team/page.js",
-                            lineNumber: 412,
+                            lineNumber: 411,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -610,7 +610,7 @@ function TeamPage() {
                                                             }
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/team/page.js",
-                                                            lineNumber: 435,
+                                                            lineNumber: 434,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -620,7 +620,7 @@ function TeamPage() {
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/team/page.js",
-                                                            lineNumber: 450,
+                                                            lineNumber: 449,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -632,7 +632,7 @@ function TeamPage() {
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/team/page.js",
-                                                            lineNumber: 451,
+                                                            lineNumber: 450,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -649,7 +649,7 @@ function TeamPage() {
                                                                     children: "Remove"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/team/page.js",
-                                                                    lineNumber: 464,
+                                                                    lineNumber: 463,
                                                                     columnNumber: 25
                                                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                                     className: "btn small",
@@ -657,7 +657,7 @@ function TeamPage() {
                                                                     children: "Add"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/team/page.js",
-                                                                    lineNumber: 471,
+                                                                    lineNumber: 470,
                                                                     columnNumber: 25
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -670,24 +670,24 @@ function TeamPage() {
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/app/team/page.js",
-                                                                    lineNumber: 479,
+                                                                    lineNumber: 478,
                                                                     columnNumber: 23
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/team/page.js",
-                                                            lineNumber: 455,
+                                                            lineNumber: 454,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, `${c.id}-${startIndex + i}`, true, {
                                                     fileName: "[project]/app/team/page.js",
-                                                    lineNumber: 427,
+                                                    lineNumber: 426,
                                                     columnNumber: 3
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/app/team/page.js",
-                                            lineNumber: 425,
+                                            lineNumber: 424,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -707,7 +707,7 @@ function TeamPage() {
                                                     children: "Prev"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/team/page.js",
-                                                    lineNumber: 501,
+                                                    lineNumber: 500,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -719,7 +719,7 @@ function TeamPage() {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/team/page.js",
-                                                    lineNumber: 508,
+                                                    lineNumber: 507,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -729,19 +729,19 @@ function TeamPage() {
                                                     children: "Next"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/team/page.js",
-                                                    lineNumber: 511,
+                                                    lineNumber: 510,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/team/page.js",
-                                            lineNumber: 491,
+                                            lineNumber: 490,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/team/page.js",
-                                    lineNumber: 424,
+                                    lineNumber: 423,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -753,7 +753,7 @@ function TeamPage() {
                                             children: "Your Team (4-3-3)"
                                         }, void 0, false, {
                                             fileName: "[project]/app/team/page.js",
-                                            lineNumber: 525,
+                                            lineNumber: 524,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -783,13 +783,13 @@ function TeamPage() {
                                                             onDragOver: onDragOverSlot
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/team/page.js",
-                                                            lineNumber: 550,
+                                                            lineNumber: 549,
                                                             columnNumber: 23
                                                         }, this);
                                                     })()
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/team/page.js",
-                                                    lineNumber: 539,
+                                                    lineNumber: 538,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -808,13 +808,13 @@ function TeamPage() {
                                                             onDragOver: onDragOverSlot
                                                         }, pos.index, false, {
                                                             fileName: "[project]/app/team/page.js",
-                                                            lineNumber: 574,
+                                                            lineNumber: 573,
                                                             columnNumber: 5
                                                         }, this);
                                                     })
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/team/page.js",
-                                                    lineNumber: 563,
+                                                    lineNumber: 562,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -834,13 +834,13 @@ function TeamPage() {
                                                             onDragOver: onDragOverSlot
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/team/page.js",
-                                                            lineNumber: 600,
+                                                            lineNumber: 599,
                                                             columnNumber: 23
                                                         }, this);
                                                     })()
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/team/page.js",
-                                                    lineNumber: 589,
+                                                    lineNumber: 588,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -859,13 +859,13 @@ function TeamPage() {
                                                             onDragOver: onDragOverSlot
                                                         }, pos.index, false, {
                                                             fileName: "[project]/app/team/page.js",
-                                                            lineNumber: 624,
+                                                            lineNumber: 623,
                                                             columnNumber: 5
                                                         }, this);
                                                     })
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/team/page.js",
-                                                    lineNumber: 613,
+                                                    lineNumber: 612,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -883,19 +883,19 @@ function TeamPage() {
                                                             onDragOver: onDragOverSlot
                                                         }, pos.index, false, {
                                                             fileName: "[project]/app/team/page.js",
-                                                            lineNumber: 648,
+                                                            lineNumber: 647,
                                                             columnNumber: 3
                                                         }, this);
                                                     })
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/team/page.js",
-                                                    lineNumber: 638,
+                                                    lineNumber: 637,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/team/page.js",
-                                            lineNumber: 527,
+                                            lineNumber: 526,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -907,7 +907,7 @@ function TeamPage() {
                                                     children: "Farm Rewards"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/team/page.js",
-                                                    lineNumber: 664,
+                                                    lineNumber: 663,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -915,7 +915,7 @@ function TeamPage() {
                                                     children: Math.floor(claimableReward)
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/team/page.js",
-                                                    lineNumber: 666,
+                                                    lineNumber: 665,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -924,7 +924,7 @@ function TeamPage() {
                                                     children: "Claim Reward"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/team/page.js",
-                                                    lineNumber: 670,
+                                                    lineNumber: 669,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -936,36 +936,36 @@ function TeamPage() {
                                                     children: "ซื้อ 100000 Coins (0.0001 SepoliaETH)"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/team/page.js",
-                                                    lineNumber: 675,
+                                                    lineNumber: 674,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/team/page.js",
-                                            lineNumber: 663,
+                                            lineNumber: 662,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/team/page.js",
-                                    lineNumber: 524,
+                                    lineNumber: 523,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/team/page.js",
-                            lineNumber: 417,
+                            lineNumber: 416,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/team/page.js",
-                    lineNumber: 408,
+                    lineNumber: 407,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/team/page.js",
-                lineNumber: 406,
+                lineNumber: 405,
                 columnNumber: 7
             }, this)
         ]
@@ -1003,7 +1003,7 @@ function TeamSlot({ pos, card, onClick, onDrop, onDragOver }) {
                 children: pos.label
             }, void 0, false, {
                 fileName: "[project]/app/team/page.js",
-                lineNumber: 716,
+                lineNumber: 715,
                 columnNumber: 7
             }, this),
             card ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -1016,7 +1016,7 @@ function TeamSlot({ pos, card, onClick, onDrop, onDragOver }) {
                         children: card.name
                     }, void 0, false, {
                         fileName: "[project]/app/team/page.js",
-                        lineNumber: 719,
+                        lineNumber: 718,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1033,7 +1033,7 @@ function TeamSlot({ pos, card, onClick, onDrop, onDragOver }) {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/team/page.js",
-                        lineNumber: 722,
+                        lineNumber: 721,
                         columnNumber: 11
                     }, this)
                 ]
@@ -1045,13 +1045,13 @@ function TeamSlot({ pos, card, onClick, onDrop, onDragOver }) {
                 children: "+"
             }, void 0, false, {
                 fileName: "[project]/app/team/page.js",
-                lineNumber: 727,
+                lineNumber: 726,
                 columnNumber: 9
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/app/team/page.js",
-        lineNumber: 695,
+        lineNumber: 694,
         columnNumber: 5
     }, this);
 }

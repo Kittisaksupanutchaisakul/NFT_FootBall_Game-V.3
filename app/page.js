@@ -1,9 +1,16 @@
 "use client";
-
+import { ethers } from "ethers";
+import FTT_ABI from "@/lib/abi/ftt.json";
 import { useEffect, useState } from "react";
+import Swal from "sweetalert2";
+
 
 const ENERGY_COST = 20;
-
+const PACK_PRICE = {
+  1: 100,   // Bronze
+  2: 200,  // Silver
+  3: 500,  // Gold
+};
 // ---------------- utils ----------------
 
 function getEarningForCard(card) {
@@ -34,12 +41,33 @@ export default function HomePage() {
   const [claimableReward, setClaimableReward] = useState(0);
   const [playerCards, setPlayerCards] = useState([]);
   const [team, setTeam] = useState(new Array(11).fill(undefined));
-
+  const [fttBalance, setFttBalance] = useState(0);
   const [saving, setSaving] = useState(false);
   const [loadingPlayer, setLoadingPlayer] = useState(false);
 
   const [sellModal, setSellModal] = useState({ open: false, cardId: null });
   const [packAnim, setPackAnim] = useState(null);
+async function loadFTTBalance(addr) {
+  if (!window.ethereum || !addr) return;
+
+  try {
+    const provider = new ethers.BrowserProvider(window.ethereum);
+
+    const contract = new ethers.Contract(
+      process.env.NEXT_PUBLIC_FTT_ADDRESS,
+      FTT_ABI,
+      provider
+    );
+
+    const balance = await contract.balanceOf(addr);
+    const formatted = Number(ethers.formatEther(balance));
+
+    setFttBalance(formatted);
+  } catch (err) {
+    console.error("loadFTTBalance error:", err);
+    setFttBalance(0);
+  }
+}
 
   // ---------- SERVER ----------
 
@@ -99,6 +127,7 @@ export default function HomePage() {
     const addr = accounts[0];
     setWalletAddress(addr);
     loadPlayerFromServer(addr);
+    loadFTTBalance(addr); 
   }
 
   async function logout() {
@@ -117,6 +146,7 @@ export default function HomePage() {
       if (acc.length > 0) {
         setWalletAddress(acc[0]);
         loadPlayerFromServer(acc[0]);
+        loadFTTBalance(acc[0]);
       }
     });
   }, []);
@@ -124,12 +154,51 @@ export default function HomePage() {
   // ---------- PACK SYSTEM ----------
 
   const openPack = async (grade) => {
-    if (!walletAddress) return alert("กรุณา Connect Wallet");
-    if (packAnim) return;
+  if (!walletAddress) {
+    Swal.fire({
+      icon: "warning",
+      title: "ยังไม่ได้เชื่อมต่อ Wallet",
+      text: "กรุณาเชื่อมต่อ Wallet ก่อน",
+      confirmButtonText: "ตกลง",
+    });
+    return;
+  }
 
+  if (!window.ethereum) {
+    Swal.fire({
+      icon: "error",
+      title: "ไม่พบ MetaMask",
+      text: "กรุณาติดตั้ง MetaMask ก่อนใช้งาน",
+      confirmButtonText: "ตกลง",
+    });
+    return;
+  }
+
+  if (packAnim) return;
+
+  const price = PACK_PRICE[grade];
+
+  try {
+    // ✅ 1. Burn FTT บน Blockchain
+    const provider = new ethers.BrowserProvider(window.ethereum);
+    const signer = await provider.getSigner();
+
+    const contract = new ethers.Contract(
+      process.env.NEXT_PUBLIC_FTT_ADDRESS,
+      FTT_ABI,
+      signer
+    );
+
+    const tx = await contract.burn(
+      ethers.parseEther(price.toString())
+    );
+    await tx.wait();
+
+    // ✅ 2. เล่น Animation
     setPackAnim({ status: "opening", grade });
 
     setTimeout(async () => {
+      // ✅ 3. สุ่มตัวละครจาก Server
       const res = await fetch(`/api/random-player?grade=${grade}`);
       const card = await res.json();
 
@@ -148,6 +217,7 @@ export default function HomePage() {
       const updatedCards = [...playerCards, newCard];
       setPlayerCards(updatedCards);
 
+      // ✅ 4. บันทึก DB
       await fetch("/api/player", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -162,7 +232,35 @@ export default function HomePage() {
 
       setTimeout(() => setPackAnim(null), 1500);
     }, 1200);
-  };
+
+  } catch (err) {
+    // ✅ ✅ ✅ จัดการ FTT ไม่พอแบบ "ไม่ให้ error หลอน"
+    if (err?.reason === "Insufficient balance" || err?.message?.includes("Insufficient")) {
+      Swal.fire({
+        icon: "error",
+        title: "FTT ไม่พอ!",
+        text: `ต้องใช้ ${price} FTT เพื่อเปิด Pack นี้`,
+        confirmButtonText: "ตกลง",
+        background: "#111",
+        color: "#fff",
+      });
+      return;
+    }
+
+    // ✅ error อื่น ๆ
+    Swal.fire({
+      icon: "error",
+      title: "เกิดข้อผิดพลาด",
+      text: "ไม่สามารถเปิดแพ็กได้ในขณะนี้",
+      confirmButtonText: "ตกลง",
+    });
+
+    // ❌ ไม่ใช้ console.error แล้ว (กันผู้เล่นตกใจ)
+    console.log("openPack error:", err);
+  }
+};
+
+
 
   // ---------- TEAM ----------
 
@@ -266,24 +364,46 @@ export default function HomePage() {
           <a href="/">Home</a>
           <a href="/team">Team</a>
           <a href="/marketplace">Marketplace</a>
+          
         </div>
+        
+        <div
+  style={{
+    display: "flex",
+    gap: 12,
+    alignItems: "center",
+    marginLeft: "auto", 
+  }}
+> <div className="coin-box">
+    FTT: {fttBalance.toFixed(4)} 🪙
+    <br />
+    <span style={{ fontSize: 11 }}>
+      Reward: {Math.floor(claimableReward)}
+    </span>
+      </div>
 
-        <div className="coin-box">
-          Coins: {Math.floor(totalCoin)} 💰
-          <br />
-          <span style={{ fontSize: 11 }}>
-            Reward: {Math.floor(claimableReward)}
-          </span>
+  <div className="coin-box">
+    Coins: {Math.floor(totalCoin)} 💰
+    <br />
+    <span style={{ fontSize: 11 }}>
+      Reward: {Math.floor(claimableReward)}
+    </span>
+  </div>
         </div>
-
+        
         <div style={{ display: "flex", gap: 8 }}>
+          
           {walletAddress && (
+            
             <button className="btn small" onClick={saveToServer} disabled={saving}>
               {saving ? "Saving..." : "Save"}
+              
             </button>
-          )}
-
+            
+          )}    
+          
           {walletAddress ? (
+            
             <>
               <div className="wallet-pill">
                 {loadingPlayer ? "Loading..." : shortenAddress(walletAddress)}
@@ -292,6 +412,7 @@ export default function HomePage() {
                 Logout
               </button>
             </>
+            
           ) : (
             <button className="btn" onClick={connectWallet}>
               Connect Wallet
@@ -299,24 +420,24 @@ export default function HomePage() {
           )}
         </div>
       </div>
-
+          
       {/* MAIN */}
       <div className="container">
         <section>
           <h2>Open Card Packs</h2>
           <div className="pack-row">
             <div className="pack bronze" onClick={() => openPack(1)}>
-              <h3>Bronze Pack</h3>
+              <h3>Bronze Pack 100 FTT</h3>
               <p>Grade 1</p>
             </div>
 
             <div className="pack silver" onClick={() => openPack(2)}>
-              <h3>Silver Pack</h3>
+              <h3>Silver Pack 200 FTT</h3>
               <p>Grade 2</p>
             </div>
 
             <div className="pack gold" onClick={() => openPack(3)}>
-              <h3>Gold Pack</h3>
+              <h3>Gold Pack 500 FTT</h3>
               <p>Grade 3</p>
             </div>
           </div>

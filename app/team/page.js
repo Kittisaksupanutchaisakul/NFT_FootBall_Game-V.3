@@ -2,10 +2,13 @@
 import { ethers } from "ethers";
 import { getTopupContract } from "@/lib/topupContract";
 import { useEffect, useState } from "react";
-
+import { getFTTContract } from "@/lib/fttToken";
+import FTT_ABI from "@/lib/abi/ftt.json";
+import Swal from "sweetalert2";
 const ENERGY_COST = 20;
 
 // ===== utils =====
+
 function getEarningForCard(card) {
   if (!card || card.stamina <= 0) return 0;
   if (card.grade === 1) return 0.5;
@@ -26,6 +29,10 @@ function shortenAddress(addr) {
   return addr.slice(0, 6) + "..." + addr.slice(-4);
 }
 
+
+
+
+
 // 4-3-3 formation mapping 11 ตำแหน่ง
 // index ใน array team[0..10]
 const FORMATION_433 = [
@@ -44,48 +51,82 @@ const FORMATION_433 = [
 
 export default function TeamPage() {
   const [walletAddress, setWalletAddress] = useState("");
-  const [totalCoin, setTotalCoin] = useState(0);
   const [claimableReward, setClaimableReward] = useState(0);
   const [playerCards, setPlayerCards] = useState([]);
   const [team, setTeam] = useState(new Array(11).fill(null));
-
+  const [totalCoin, setTotalCoin] = useState(0);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
-const [draggingCardId, setDraggingCardId] = useState(null);
-
+  const [draggingCardId, setDraggingCardId] = useState(null);
+  const [buyFTTAmount, setBuyFTTAmount] = useState(1); // จำนวน FTT ที่จะซื้อ
+  const COIN_PER_FTT = 500; // เรท 500 Coin = 1 FTT
 
   // pagination ของการ์ด
   const [page, setPage] = useState(1);
   const CARDS_PER_PAGE = 10;
+  const [fttBalance, setFttBalance] = useState(0);
+  async function loadFTTBalance(addr) {
+    if (!window.ethereum || !addr) return;
+
+    try {
+      const provider = new ethers.BrowserProvider(window.ethereum);
+
+      const contract = new ethers.Contract(
+        process.env.NEXT_PUBLIC_FTT_ADDRESS,
+        FTT_ABI,
+        provider
+      );
+
+      const balance = await contract.balanceOf(addr);
+      const formatted = Number(ethers.formatEther(balance));
+
+      setFttBalance(formatted);
+    } catch (err) {
+      console.error("loadFTTBalance error:", err);
+      setFttBalance(0);
+    }
+  }
 
   // ---------- server helpers ----------
   async function loadPlayerFromServer(addr) {
-    if (!addr) return;
-    try {
-      setLoading(true);
-      const res = await fetch(`/api/player?wallet=${addr}`);
-      if (!res.ok) {
-        console.error("GET /api/player failed", res.status);
-        alert("โหลดข้อมูลผู้เล่นไม่สำเร็จ");
-        return;
-      }
-      const data = await res.json();
+  if (!addr) return;
 
-      setTotalCoin(data.totalCoin ?? 0);
-      setClaimableReward(data.claimableReward ?? 0);
-      setPlayerCards(Array.isArray(data.playerCards) ? data.playerCards : []);
-      setTeam(
-        Array.isArray(data.team) && data.team.length === 11
-          ? data.team
-          : new Array(11).fill(null)
-      );
-    } catch (err) {
-      console.error(err);
-      alert("มีปัญหาในการเชื่อมต่อ server");
-    } finally {
-      setLoading(false);
+  try {
+    setLoading(true);
+
+    const res = await fetch(`/api/player?wallet=${addr}`);
+    const contentType = res.headers.get("content-type") || "";
+
+    if (!contentType.includes("application/json")) {
+      const text = await res.text();
+      console.warn("PLAYER API returned non-JSON:", text);
+      return;
     }
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      console.error("GET /api/player failed", data);
+      return;
+    }
+
+    setTotalCoin(data.totalCoin ?? 0);   
+setClaimableReward(data.claimableReward ?? 0);
+setPlayerCards(Array.isArray(data.playerCards) ? data.playerCards : []);
+setTeam(
+  Array.isArray(data.team) && data.team.length === 11
+    ? data.team
+    : new Array(11).fill(null)
+);
+
+
+  } catch (err) {
+    console.error("loadPlayerFromServer error", err);
+  } finally {
+    setLoading(false);
   }
+}
+
 
   async function savePlayer(overrides = {}) {
     if (!walletAddress) return;
@@ -96,11 +137,10 @@ const [draggingCardId, setDraggingCardId] = useState(null);
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           wallet: walletAddress,
-          totalCoin: overrides.totalCoin ?? totalCoin,
-          claimableReward:
-            overrides.claimableReward ?? claimableReward,
-          playerCards: overrides.playerCards ?? playerCards,
-          team: overrides.team ?? team,
+          claimableReward: overrides.claimableReward ?? claimableReward,
+        playerCards: overrides.playerCards ?? playerCards,
+        team: overrides.team ?? team,
+
         }),
       });
     } catch (err) {
@@ -124,6 +164,7 @@ const [draggingCardId, setDraggingCardId] = useState(null);
       const addr = accounts[0];
       setWalletAddress(addr);
       loadPlayerFromServer(addr);
+      loadFTTBalance(addr);
     } catch (err) {
       console.error("connectWallet error", err);
       alert("เชื่อมต่อ MetaMask ไม่สำเร็จ");
@@ -131,12 +172,28 @@ const [draggingCardId, setDraggingCardId] = useState(null);
   }
 
   function logout() {
-    setWalletAddress("");
-    setTotalCoin(0);
-    setClaimableReward(0);
-    setPlayerCards([]);
-    setTeam(new Array(11).fill(null));
-  }
+  setWalletAddress("");
+  setClaimableReward(0);
+  setPlayerCards([]);
+  setTeam(new Array(11).fill(null));
+  setFttBalance(0);
+}
+async function addFTTToMetaMask() {
+  if (!window.ethereum) return alert("ต้องติดตั้ง Metamask");
+
+  await window.ethereum.request({
+    method: "wallet_watchAsset",
+    params: {
+      type: "ERC20",
+      options: {
+        address: process.env.NEXT_PUBLIC_FTT_ADDRESS,
+        symbol: "FTT",
+        decimals: 18,
+        image: "/ftt.png",
+      },
+    },
+  });
+}
 
   // auto connect ถ้าเคยเชื่อมไว้
   useEffect(() => {
@@ -148,6 +205,7 @@ const [draggingCardId, setDraggingCardId] = useState(null);
           const addr = accounts[0];
           setWalletAddress(addr);
           loadPlayerFromServer(addr);
+          loadFTTBalance(addr);
         }
       })
       .catch((e) => console.error("eth_accounts error", e));
@@ -183,7 +241,7 @@ const [draggingCardId, setDraggingCardId] = useState(null);
     if (!cardId) return;
     await removeFromTeam(cardId);
   };
-  // ✅ ADD: DRAG & DROP
+  //  ADD: DRAG & DROP
 const onDragStartCard = (cardId) => {
   setDraggingCardId(cardId);
 };
@@ -250,25 +308,33 @@ const onDragOverSlot = (e) => {
     return () => clearInterval(interval);
   }, [team]);
 
-  // ✅ TOP UP WITH SEPOLIA
+  //  TOP UP WITH SEPOLIA
    const buyCoinsWithSepolia = async (ethAmount) => {
-  try {
-    if (!walletAddress) {
-      alert("กรุณาเชื่อมต่อ Wallet ก่อน");
-      return;
-    }
+  if (!walletAddress) {
+    Swal.fire({
+      icon: "warning",
+      title: "ยังไม่ได้เชื่อมต่อ Wallet",
+      text: "กรุณาเชื่อมต่อ Wallet ก่อน",
+    });
+    return;
+  }
 
+  try {
     const contract = await getTopupContract();
 
-    // 1. ส่งธุรกรรมไป Blockchain
     const tx = await contract.topup({
       value: ethers.parseEther(ethAmount.toString()),
     });
 
-    // 2. รอยืนยัน
+    Swal.fire({
+      title: "กำลังเติม Coin...",
+      text: "กรุณารอการยืนยันจาก Blockchain",
+      allowOutsideClick: false,
+      didOpen: () => Swal.showLoading(),
+    });
+
     const receipt = await tx.wait();
 
-    // 3. ส่งไปบันทึก DB
     const res = await fetch("/api/topup", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -280,67 +346,347 @@ const onDragOverSlot = (e) => {
     });
 
     const data = await res.json();
-    console.log("✅ TOPUP RESPONSE:", data);
 
     if (!res.ok || !data.success) {
-      alert(data?.error || "Topup ล้มเหลว");
+      Swal.fire({
+        icon: "error",
+        title: "เติม Coin ไม่สำเร็จ",
+        text: data?.error || "Server error",
+      });
       return;
     }
 
-    // ✅ 4. อัปเดตเงินแบบ “ไม่พังแน่นอน”
-    setTotalCoin(prev => {
-      if (typeof data.totalCoin === "number") {
-        return data.totalCoin;
-      }
-      if (typeof data.addedCoins === "number") {
-        return prev + data.addedCoins;
-      }
-      return prev;
+    setTotalCoin((prev) =>
+      typeof data.totalCoin === "number"
+        ? data.totalCoin
+        : prev + data.addedCoins
+    );
+
+    Swal.fire({
+      icon: "success",
+      title: "เติม Coin สำเร็จ!",
+      text: `ได้รับ +${data.addedCoins} Coins 🪙`,
+      background: "#111",
+      color: "#fff",
+    });
+  } catch (err) {
+    if (err?.message?.includes("insufficient funds")) {
+      Swal.fire({
+        icon: "error",
+        title: "ETH ไม่พอ!",
+        text: "กรุณาเติม SepoliaETH ก่อน",
+      });
+      return;
+    }
+
+    Swal.fire({
+      icon: "error",
+      title: "เติม Coin ไม่สำเร็จ",
+      text: "เกิดข้อผิดพลาดจาก Blockchain",
     });
 
-    alert(`เติมสำเร็จ +${data.addedCoins} Coins`);
-  } catch (err) {
-    console.error("TOPUP ERROR:", err);
-    alert("เติม Coins ไม่สำเร็จ");
+    console.log("buyCoinsWithSepolia error:", err);
   }
 };
 
 
+
   const claimReward = async () => {
-    if (claimableReward <= 0) {
-      alert("ยังไม่มีเหรียญให้เคลม");
-      return;
-    }
-    const updatedCoin = totalCoin + claimableReward;
-    setTotalCoin(updatedCoin);
-    setClaimableReward(0);
-    await savePlayer({
-      totalCoin: updatedCoin,
-      claimableReward: 0,
+  if (!walletAddress) {
+    Swal.fire({
+      icon: "warning",
+      title: "ยังไม่ได้เชื่อมต่อ Wallet",
+      text: "กรุณาเชื่อมต่อ Wallet ก่อน",
+      background: "#111",
+      color: "#fff",
     });
-  };
+    return;
+  }
 
-  const buyEnergy = async (cardId) => {
-    const target = playerCards.find((c) => c.id === cardId);
-    if (!target) return;
+  if (claimableReward <= 0) {
+    Swal.fire({
+      icon: "info",
+      title: "ยังไม่มี FTT ให้เคลม",
+      text: "ระบบยังไม่พบ FTT ที่รอ Mint",
+      background: "#111",
+      color: "#fff",
+    });
+    return;
+  }
 
-    if (totalCoin < ENERGY_COST) {
-      alert("เหรียญไม่พอซื้อ Energy");
+  try {
+    // ✅ Loading ตอนกำลัง Mint
+    Swal.fire({
+      title: "กำลัง Mint FTT...",
+      text: "กรุณารอการยืนยันจาก Blockchain",
+      allowOutsideClick: false,
+      didOpen: () => Swal.showLoading(),
+      background: "#111",
+      color: "#fff",
+    });
+
+    const res = await fetch("/api/token/mint", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        wallet: walletAddress,
+        amount: claimableReward,
+      }),
+    });
+
+    const contentType = res.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) {
+      const text = await res.text();
+      console.error("Server ส่ง HTML:", text);
+
+      Swal.fire({
+        icon: "error",
+        title: "Server Error",
+        text: "API ตอบกลับไม่ถูกต้อง",
+        background: "#111",
+        color: "#fff",
+      });
       return;
     }
 
-    const updatedCoin = totalCoin - ENERGY_COST;
-    const updatedCards = playerCards.map((c) =>
-      c.id === cardId ? { ...c, stamina: c.max } : c
+    const data = await res.json();
+
+    if (!res.ok || !data.success) {
+      Swal.fire({
+        icon: "error",
+        title: "Mint ไม่สำเร็จ",
+        text: data?.error || "เกิดข้อผิดพลาดจาก Server",
+        background: "#111",
+        color: "#fff",
+      });
+      return;
+    }
+
+    // ✅ สำเร็จ
+    setClaimableReward(0);
+    await loadFTTBalance(walletAddress);
+
+    Swal.fire({
+      icon: "success",
+      title: "Mint สำเร็จ!",
+      html: `
+        <div style="font-size:14px">
+          ได้รับ <b style="color:#3cff73">${data.amount || claimableReward}</b> FTT ✅<br/>
+          ตรวจสอบได้ในกระเป๋าเลย
+        </div>
+      `,
+      background: "#111",
+      color: "#fff",
+    });
+  } catch (err) {
+    console.error("claimReward error:", err);
+
+    Swal.fire({
+      icon: "error",
+      title: "เกิดข้อผิดพลาด",
+      text: "ไม่สามารถ Mint Token ได้ในขณะนี้",
+      background: "#111",
+      color: "#fff",
+    });
+  }
+};
+
+async function buyFTTWithCoin(fttAmount) {
+  if (!walletAddress) {
+    Swal.fire({
+      icon: "warning",
+      title: "ยังไม่ได้เชื่อมต่อ Wallet",
+      text: "กรุณาเชื่อมต่อ Wallet ก่อน",
+      background: "#111",
+      color: "#fff",
+    });
+    return;
+  }
+
+  // ✅ แปลง FTT → Coin
+  const ftt = Number(fttAmount);
+  const needCoin = ftt * COIN_PER_FTT;
+  const currentCoin = Number(totalCoin || 0);
+
+  if (ftt <= 0) {
+    Swal.fire({
+      icon: "error",
+      title: "จำนวน FTT ไม่ถูกต้อง",
+      background: "#111",
+      color: "#fff",
+    });
+    return;
+  }
+
+  // ✅ เช็ก coin ฝั่งหน้าเว็บก่อน
+  if (currentCoin < needCoin) {
+    Swal.fire({
+      icon: "error",
+      title: "Coin ไม่พอ!",
+      text: `ต้องใช้ ${needCoin} Coin (คุณมี ${currentCoin})`,
+      background: "#111",
+      color: "#fff",
+    });
+    return;
+  }
+
+  try {
+    // ✅ Loading สวย ๆ
+    Swal.fire({
+      title: "กำลังแลก FTT...",
+      text: "กรุณารอสักครู่",
+      allowOutsideClick: false,
+      didOpen: () => Swal.showLoading(),
+      background: "#111",
+      color: "#fff",
+    });
+
+    const res = await fetch("/api/token/buy-with-coin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        wallet: walletAddress,
+        coinAmount: needCoin, // ✅ ส่งเป็น Coin ที่คำนวณแล้ว
+      }),
+    });
+
+    const contentType = res.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) {
+      const text = await res.text();
+      console.error("API buy-with-coin ส่ง HTML:", text);
+
+      Swal.fire({
+        icon: "error",
+        title: "Server Error",
+        text: "API ตอบกลับไม่ถูกต้อง",
+        background: "#111",
+        color: "#fff",
+      });
+      return;
+    }
+
+    const data = await res.json();
+
+    if (!res.ok || !data.success) {
+      Swal.fire({
+        icon: "error",
+        title: "ซื้อ FTT ไม่สำเร็จ",
+        text: data?.error || "เกิดข้อผิดพลาดจาก Server",
+        background: "#111",
+        color: "#fff",
+      });
+      return;
+    }
+
+    // ✅ อัปเดต Coin + FTT หลังซื้อสำเร็จ
+    setTotalCoin(Number(data.coinLeft || 0));
+    await loadFTTBalance(walletAddress);
+
+    Swal.fire({
+      icon: "success",
+      title: "ซื้อ FTT สำเร็จ!",
+      html: `
+        ได้รับ <b style="color:#3cff73">${data.fttMinted}</b> FTT ✅<br/>
+        Coin คงเหลือ: <b>${data.coinLeft}</b>
+      `,
+      background: "#111",
+      color: "#fff",
+    });
+  } catch (err) {
+    console.error("buyFTTWithCoin error:", err);
+
+    Swal.fire({
+      icon: "error",
+      title: "ระบบขัดข้อง",
+      text: "ไม่สามารถซื้อ FTT ได้ตอนนี้",
+      background: "#111",
+      color: "#fff",
+    });
+  }
+}
+
+
+  async function buyEnergy(cardId) {
+  const card = playerCards.find((c) => c.id === cardId);
+  if (!card) return;
+
+  // ✅ ถ้า stamina เต็มแล้ว
+  if (card.stamina >= card.max) {
+    Swal.fire({
+      icon: "info",
+      title: "พลังงานเต็มแล้ว!",
+      text: "นักเตะคนนี้มีพลังงานเต็มอยู่แล้ว ⚡",
+      background: "#111",
+      color: "#fff",
+    });
+    return;
+  }
+
+  // ✅ ถ้า FTT ไม่พอ
+  if (fttBalance < ENERGY_COST) {
+    Swal.fire({
+      icon: "error",
+      title: "FTT ไม่พอ!",
+      text: `ต้องใช้ ${ENERGY_COST} FTT`,
+      background: "#111",
+      color: "#fff",
+    });
+    return;
+  }
+
+  try {
+    Swal.fire({
+      title: "กำลังซื้อพลังงาน...",
+      text: "กรุณารอการยืนยันจาก Blockchain",
+      allowOutsideClick: false,
+      didOpen: () => Swal.showLoading(),
+      background: "#111",
+      color: "#fff",
+    });
+
+    const provider = new ethers.BrowserProvider(window.ethereum);
+    const signer = await provider.getSigner();
+    const contract = new ethers.Contract(
+      process.env.NEXT_PUBLIC_FTT_ADDRESS,
+      FTT_ABI,
+      signer
     );
 
-    setTotalCoin(updatedCoin);
-    setPlayerCards(updatedCards);
-    await savePlayer({
-      totalCoin: updatedCoin,
-      playerCards: updatedCards,
+    const tx = await contract.burn(
+      ethers.parseEther(ENERGY_COST.toString())
+    );
+    await tx.wait();
+
+    // ✅ เติม stamina ให้เต็ม
+    const updated = playerCards.map((c) =>
+      c.id === cardId ? { ...c, stamina: c.max } : c
+    );
+    setPlayerCards(updated);
+
+    await loadFTTBalance(walletAddress);
+
+    Swal.fire({
+      icon: "success",
+      title: "เติมพลังสำเร็จ!",
+      text: "Stamina เต็มแล้ว 💪⚡",
+      background: "#111",
+      color: "#fff",
     });
-  };
+  } catch (err) {
+    console.error("buyEnergy error:", err);
+
+    Swal.fire({
+      icon: "error",
+      title: "ทำรายการไม่สำเร็จ",
+      text: "เกิดข้อผิดพลาดจาก Blockchain",
+      background: "#111",
+      color: "#fff",
+    });
+  }
+}
+
+
+
 
   // ---------- pagination ----------
   const totalPages = Math.max(
@@ -372,9 +718,9 @@ const onDragOverSlot = (e) => {
           <a href="/team">Team</a>
           <a href="/marketplace">Marketplace</a>
         </div>
-
+        
         <div className="coin-box">
-          Coins: {Math.floor(totalCoin)} 💰
+          FTT: {fttBalance.toFixed(4)} 🪙
           <br />
           <span style={{ fontSize: 11 }}>
             Reward: {Math.floor(claimableReward)}
@@ -385,8 +731,15 @@ const onDragOverSlot = (e) => {
           {saving && (
             <span style={{ fontSize: 11, opacity: 0.7 }}>Saving...</span>
           )}
-
+          <div className="coin-box">
+          Coins: {Math.floor(totalCoin)} 💰
+          <br />
+          <span style={{ fontSize: 11 }}>
+            Reward: {Math.floor(claimableReward)}
+          </span>
+        </div>
           {walletAddress ? (
+            
             <>
               <div className="wallet-pill">
                 {shortenAddress(walletAddress)}
@@ -617,7 +970,7 @@ const onDragOverSlot = (e) => {
                     marginBottom: 18,
                   }}
                 >
-                  {FORMATION_433.slice(1, 5).map((pos) => {
+                  {FORMATION_433.slice(6, 8).map((pos) => {
   const card = getCardInSlot(pos.index);
 
   return (
@@ -641,7 +994,7 @@ const onDragOverSlot = (e) => {
                     justifyContent: "space-around",
                   }}
                 >
-                  {FORMATION_433.slice(1, 5).map((pos) => {
+                  {FORMATION_433.slice(8, 11).map((pos) => {
   const card = getCardInSlot(pos.index);
 
  return (
@@ -671,7 +1024,7 @@ const onDragOverSlot = (e) => {
                   Claim Reward
                 </button>
 
-                {/* ✅ ปุ่ม Top Up Sepolia อยู่ตรงนี้ */}
+                {/*  ปุ่ม Top Up Sepolia อยู่ตรงนี้ */}
                 <button
                   className="btn glow"
                   style={{ marginTop: 10 }}
@@ -679,6 +1032,32 @@ const onDragOverSlot = (e) => {
                 >
                   ซื้อ 100000 Coins (0.0001 SepoliaETH)
                 </button>
+                <div style={{ marginTop: 12 }}>
+  <input
+    type="number"
+    min="1"
+    value={buyFTTAmount}
+    onChange={(e) => setBuyFTTAmount(e.target.value)}
+    style={{
+      padding: 8,
+      borderRadius: 6,
+      border: "1px solid #3cff73",
+      marginRight: 8,
+      width: 120,
+      background: "#000",
+      color: "#3cff73",
+    }}
+  />
+
+  <button
+    className="btn glow"
+    onClick={() => buyFTTWithCoin(buyFTTAmount)}
+  >
+    ซื้อ {buyFTTAmount * COIN_PER_FTT} Coin → {buyFTTAmount} FTT
+  </button>
+</div>
+
+
               </div>
             </div>
           </div>

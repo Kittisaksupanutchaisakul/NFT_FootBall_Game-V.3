@@ -89,7 +89,12 @@ async function GET(request) {
         let query = {};
         if (grade === 1) query.rarity = "common";
         if (grade === 2) query.rarity = "rare";
-        if (grade === 3) query.rarity = "legendary";
+        if (grade === 3) query.rarity = {
+            $in: [
+                "legendary",
+                "epic"
+            ]
+        };
         const PlayerDB = __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose__$5b$external$5d$__$28$mongoose$2c$__cjs$29$__["default"].connection.db.collection("players");
         const count = await PlayerDB.countDocuments(query);
         if (count === 0) {

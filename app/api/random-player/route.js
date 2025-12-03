@@ -12,7 +12,7 @@ export async function GET(request) {
     let query = {};
     if (grade === 1) query.rarity = "common";
     if (grade === 2) query.rarity = "rare";
-    if (grade === 3) query.rarity = "legendary";
+    if (grade === 3) query.rarity = { $in: ["legendary", "epic"] };
 
     const PlayerDB = mongoose.connection.db.collection("players");
 
